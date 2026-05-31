@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NewAPI Check-in Config Generator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>NewAPI Check-in Config Generator</h1>
+        <p>从当前已登录站点生成 GitHub Actions 签到配置</p>
+      </div>
+    </header>
+
+    <section class="card status-card" aria-live="polite">
+      <div class="row">
+        <span class="label">当前站点</span>
+        <span id="siteOrigin" class="value muted">未检测</span>
+      </div>
+      <div class="row">
+        <span class="label">API User</span>
+        <span id="apiUser" class="value muted">未检测</span>
+      </div>
+      <div id="statusList" class="status-list">
+        <div class="status-item muted">点击“检测当前站点”开始。</div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="detectBtn" class="primary" type="button">检测当前站点</button>
+    </section>
+
+    <section class="card warning-card">
+      <strong>安全提示：</strong>Cookie / session 是敏感信息，只应复制到你信任的 GitHub Secrets。插件不会上传任何数据。
+    </section>
+
+    <section class="output-section">
+      <div class="output-header">
+        <h2>ANYROUTER_ACCOUNTS</h2>
+        <button id="copyAccounts" type="button" data-copy-target="accountsOutput">复制</button>
+      </div>
+      <textarea id="accountsOutput" spellcheck="false" readonly placeholder="检测后生成"></textarea>
+    </section>
+
+    <section class="output-section">
+      <div class="output-header">
+        <h2>PROVIDERS</h2>
+        <button id="copyProviders" type="button" data-copy-target="providersOutput">复制</button>
+      </div>
+      <textarea id="providersOutput" spellcheck="false" readonly placeholder="检测后生成"></textarea>
+    </section>
+
+    <section class="output-section">
+      <div class="output-header">
+        <h2>milly.me 最终 Secrets</h2>
+        <button id="copyEnv" type="button" data-copy-target="envOutput">复制</button>
+      </div>
+      <textarea id="envOutput" spellcheck="false" readonly placeholder="检测后生成"></textarea>
+    </section>
+
+    <section class="output-section">
+      <div class="output-header">
+        <h2>README 完整版 Secrets（含 login_path）</h2>
+        <button id="copyReadme" type="button" data-copy-target="readmeOutput">复制</button>
+      </div>
+      <textarea id="readmeOutput" spellcheck="false" readonly placeholder="检测后生成"></textarea>
+    </section>
+    <footer id="copyStatus" class="copy-status" aria-live="polite"></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "NewAPI Check-in Config Generator",
+  "version": "0.1.0",
+  "description": "Generate GitHub Actions check-in configuration for NewAPI/OneAPI-like sites from the current logged-in browser tab.",
+  "permissions": ["activeTab", "scripting", "cookies", "storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NewAPI Check-in Config Generator"
+  }
+}
